@@ -2,7 +2,7 @@
   "short_name": "Check-in",
   "name": "HoYoLAB Daily Check-in",
   "description": "A minimal Chrome extension automatically check-in to HoYoLAB.",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "host_permissions": [
     "https://*.hoyolab.com/*"
   ],

@@ -31,6 +31,14 @@ const GAMES = [
         customHeaders: {
             'x-rpc-signgame': 'zzz'
         }
+    },
+    {
+        name: "Petit Planet",
+        url: "https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign",
+        actId: "e202611201450041",
+        customHeaders: {
+            'x-rpc-signgame': 'hyg'
+        }
     }
 ];
 
