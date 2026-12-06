@@ -2,11 +2,19 @@
 
 const TIMEOUT = 1852;
 const ALARM = "hoyolab-daily";
+const ALARM_PERIOD_MINUTES = 360;
 const MAX_RETRIES = 3;
 const HOYOLAB_TZ_OFFSET_MS = 8 * 60 * 60 * 1000;
 
-// 0: checked in, -5003: already checked in today, -10002: no character in this game
-const DONE_RETCODES = new Set([0, -5003, -10002]);
+const RETCODE_CHECKED_IN = 0;
+const RETCODE_ALREADY_CHECKED_IN = -5003;
+const RETCODE_NO_CHARACTER = -10002;
+
+const DONE_RETCODES = new Set([
+    RETCODE_CHECKED_IN,
+    RETCODE_ALREADY_CHECKED_IN,
+    RETCODE_NO_CHARACTER
+]);
 
 const GAMES = [
     {
@@ -49,7 +57,6 @@ const todayStr = (nowMs = Date.now()) =>
     new Date(nowMs + HOYOLAB_TZ_OFFSET_MS).toISOString().slice(0, 10);
 
 const isCaptcha = (body) =>
-    body?.retcode === 1034 ||
     Boolean(body?.data?.gt_result?.is_risk) ||
     Boolean(body?.data?.is_risk);
 
@@ -98,7 +105,7 @@ const checkIn = async (game) => {
 
 const ensureAlarm = async () => {
     if (!(await chrome.alarms.get(ALARM))) {
-        await chrome.alarms.create(ALARM, { periodInMinutes: 360 });
+        await chrome.alarms.create(ALARM, { periodInMinutes: ALARM_PERIOD_MINUTES });
     }
 };
 
@@ -141,7 +148,7 @@ chrome.runtime.onStartup.addListener(async () => {
 });
 
 chrome.runtime.onInstalled.addListener(async () => {
-    await chrome.alarms.create(ALARM, { periodInMinutes: 360 });
+    await chrome.alarms.create(ALARM, { periodInMinutes: ALARM_PERIOD_MINUTES });
     await run();
 });
 
