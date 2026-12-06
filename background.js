@@ -113,19 +113,29 @@ let inFlight = null;
 
 const doRun = async () => {
     const today = todayStr();
-    const { lastRunDate } = await chrome.storage.local.get({ lastRunDate: "" });
-    if (lastRunDate === today) return;
+    const { lastRunDates } = await chrome.storage.local.get({ lastRunDates: {} });
+    const pendingGames = GAMES.filter((game) => lastRunDates[game.actId] !== today);
+    if (pendingGames.length === 0) return;
 
+    const updatedDates = { ...lastRunDates };
+    let changed = false;
     let allOk = true;
     let needsAttention = false;
-    for (const game of GAMES) {
+    for (const game of pendingGames) {
         const result = await checkIn(game);
-        if (!result.ok) allOk = false;
-        if (result.needsAttention) needsAttention = true;
+        if (result.ok) {
+            updatedDates[game.actId] = today;
+            changed = true;
+        } else {
+            allOk = false;
+            if (result.needsAttention) needsAttention = true;
+        }
     }
 
+    if (changed) {
+        await chrome.storage.local.set({ lastRunDates: updatedDates });
+    }
     if (allOk) {
-        await chrome.storage.local.set({ lastRunDate: today });
         await updateBadge(false);
     } else if (needsAttention) {
         await updateBadge(true);
