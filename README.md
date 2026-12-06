@@ -16,7 +16,7 @@ This extension only works on Chromium-based browsers.
 4. Enable **Developer Mode**.
 5. Choose **Load unpacked**, and then choose the folder you got after step 2.
 
-All steps above are one-time processes. After that, you just need to start your browser at least once per day. This extension will claim HoYoLAB Daily Check-in rewards automatically.
+All steps above are one-time processes. After that, you just need to start your browser at least once per day (resets at 00:00 UTC+8). This extension will claim HoYoLAB Daily Check-in rewards automatically, and display a `!` badge on its icon if your session expires or a CAPTCHA is required.
 
 This extension is **not** be synced to your Google account. If you want to use this extension on another Chrome user or browser, you'll need to do each step manually again. In addition, you need to stay signed in to HoYoLAB by signing in at least once per year.
 
